@@ -173,7 +173,7 @@ export default function Contact() {
               </span>
               <div>
                 <span className="text-xs font-bold text-brand-text">Availability Status</span>
-                <p className="text-[11px] text-brand-text-muted">Open to senior QA Automation & SDET roles.</p>
+                <p className="text-[11px] text-brand-text-muted">Open to QA Automation roles.</p>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion as framerMotion } from 'framer-motion';
-import { Network, Smartphone, Folder, Star, Sparkles, Activity, TrendingUp, Clock, FileText, Command, LayoutGrid, Wallet, MapPin, Search } from 'lucide-react';
+import { Network, Smartphone, Folder, Star, Sparkles, Activity, TrendingUp, Clock, FileText, Command, LayoutGrid, Wallet, MapPin, Search, Database, RefreshCw, CheckCircle2, ArrowRight, Layers } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
 
 type ProjectTab = 'qa' | 'applications' | 'chrome-extensions';
@@ -144,14 +144,14 @@ const projects: Project[] = [
   {
     id: 8,
     title: 'Clair',
-    category: 'Chrome Extension — Manifest V3, SQLite, Project Management',
-    description: 'Designed and developed a local-first Chrome extension for project, task, release, and QA management with SQLite-powered offline persistence, Kanban workflows, analytics dashboards, and comprehensive project coordination features.',
+    category: 'Chrome Extension (MV3) — Local SQLite, Jira Two-Way Sync & QA Platform',
+    description: 'A local-first Chrome extension (MV3) for project coordination, sprint lifecycles, and release tracking with in-browser SQLite (Wasm) persistence, bi-directional Jira Cloud sync, and 3-tier QA test case management.',
     bullets: [
-      'Built a complete project management workspace featuring project lifecycle tracking, task and release Kanban boards, test case management, developer assignment, audit logs, and interactive analytics dashboards with Chart.js.',
-      'Implemented an offline-first persistence layer using SQLite (sql.js) with IndexedDB storage, automatic migration from chrome.storage.local, JSON backup & restore, and secure Manifest V3 architecture.',
-      'Developed advanced productivity features including global search, drag-and-drop workflows, dynamic filtering, theme customization, Excel & JSON export, responsive UI, and keyboard shortcuts for efficient project coordination.'
+      'Implemented a local-first SQLite persistence layer via WebAssembly (sql.js) with IndexedDB byte storage, zero cloud dependency, and scheduled automated JSON backups via chrome.alarms.',
+      'Engineered real-time bi-directional Jira Cloud sync supporting live status transitions, ADF formatted comments, offline queuing (jiraPending), and automatic 10-category status mapping.',
+      'Built a full coordination workspace with 5-column lifecycle Kanban boards, 7-stage release pipelines, Release Point readiness checklists, and 3-tier QA test execution with Excel/CSV import.'
     ],
-    tech: ['JavaScript', 'HTML5', 'CSS3', 'Chrome Extension Manifest V3', 'SQLite (sql.js)', 'IndexedDB', 'Chart.js', 'ExcelJS'],
+    tech: ['JavaScript', 'Chrome Extension MV3', 'SQLite (Wasm)', 'IndexedDB', 'Jira Cloud API', 'Chart.js', 'ExcelJS'],
     github: 'https://github.com/pandya-dwip/project-extension',
     visual: 'kanban',
     tab: 'chrome-extensions',
@@ -1119,62 +1119,202 @@ function NotesMockup() {
   );
 }
 
-const KANBAN_COLUMNS = ['To Do', 'In Progress', 'Done'] as const;
-
 function KanbanMockup() {
-  const [board, setBoard] = useState<number[]>([3, 2, 5]);
-  const [cycle, setCycle] = useState(0);
+  const [syncState, setSyncState] = useState<'pending' | 'syncing' | 'synced'>('pending');
+  const [checklist, setChecklist] = useState([true, true, false]);
+  const [sqliteRows, setSqliteRows] = useState(1284);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setBoard((prev) => {
-        const from = Math.floor(Math.random() * 2);
-        const next = [...prev];
-        if (next[from] > 0) {
-          next[from] -= 1;
-          next[from + 1] += 1;
-        }
-        return next;
-      });
-      setCycle((c) => c + 1);
-    }, 2400);
-    return () => clearInterval(interval);
+    let t1: ReturnType<typeof setTimeout>;
+    let t2: ReturnType<typeof setTimeout>;
+    let t3: ReturnType<typeof setTimeout>;
+
+    const runLoop = () => {
+      setSyncState('pending');
+      setChecklist([true, true, false]);
+
+      t1 = setTimeout(() => {
+        setSyncState('syncing');
+
+        t2 = setTimeout(() => {
+          setSyncState('synced');
+          setChecklist([true, true, true]);
+          setSqliteRows((r) => r + 2);
+
+          t3 = setTimeout(runLoop, 3200);
+        }, 1400);
+      }, 2600);
+    };
+
+    runLoop();
+
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
   }, []);
 
-  const total = board.reduce((a, b) => a + b, 0);
-  const completion = Math.round((board[2] / total) * 100);
+  const completedCount = checklist.filter(Boolean).length;
+  const progressPct = Math.round((completedCount / checklist.length) * 100);
 
   return (
-    <div className="w-full h-full bg-slate-950/90 border border-slate-800 rounded-xl p-3 sm:p-4 text-slate-300 flex flex-col gap-3 overflow-hidden shadow-2xl relative select-none">
+    <div className="w-full h-full bg-slate-950/90 border border-slate-800 rounded-xl p-3 sm:p-4 text-slate-300 flex flex-col justify-between overflow-hidden shadow-2xl relative select-none">
+      {/* Top Header */}
       <div className="flex justify-between items-center pb-2 border-b border-slate-800/80">
-        <div className="flex items-center gap-2 text-left">
-          <LayoutGrid size={12} className="text-sky-400" />
-          <span className="text-[10px] font-bold text-slate-200 uppercase tracking-widest font-mono">Clair — Sprint Board</span>
+        <div className="flex items-center gap-1.5 text-left">
+          <span className="flex h-2 w-2 relative">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
+          </span>
+          <LayoutGrid size={11} className="text-sky-400" />
+          <span className="text-[10px] font-bold text-slate-200 uppercase tracking-widest font-mono flex items-center gap-1.5">
+            Clair <span className="text-[8px] text-sky-400 font-mono font-bold bg-sky-500/10 px-1 py-0.2 rounded border border-sky-500/20">v3.1</span>
+          </span>
         </div>
-        <span className="text-[8px] font-mono text-slate-500 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">SQLite · Local #{cycle}</span>
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 font-mono text-[7.5px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+            <Database size={8} />
+            <span>SQLite (Wasm)</span>
+          </div>
+          <div className={`flex items-center gap-1 font-mono text-[7.5px] px-1.5 py-0.5 rounded border transition-colors duration-300 ${
+            syncState === 'syncing'
+              ? 'text-amber-400 bg-amber-500/10 border-amber-500/20'
+              : syncState === 'synced'
+              ? 'text-sky-400 bg-sky-500/10 border-sky-500/20'
+              : 'text-slate-400 bg-slate-900 border-slate-800'
+          }`}>
+            <RefreshCw size={8} className={syncState === 'syncing' ? 'animate-spin' : ''} />
+            <span>{syncState === 'syncing' ? 'Syncing...' : syncState === 'synced' ? 'Jira Synced' : '1 Pending'}</span>
+          </div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 flex-grow">
-        {KANBAN_COLUMNS.map((col, idx) => (
-          <div key={col} className="bg-slate-900/50 rounded-lg border border-slate-800/80 p-1.5 flex flex-col gap-1 text-left min-h-[100px]">
-            <span className="text-[6.5px] font-bold uppercase tracking-wider text-slate-500">{col}</span>
-            <span className={`text-sm font-black font-mono ${idx === 2 ? 'text-emerald-400' : idx === 1 ? 'text-sky-400' : 'text-slate-300'}`}>{board[idx]}</span>
-            <div className="flex flex-col gap-1 mt-1">
-              {Array.from({ length: Math.min(board[idx], 3) }).map((_, cardIdx) => (
-                <div key={cardIdx} className="h-2.5 rounded bg-slate-800/80 border border-slate-800 animate-fadeIn" />
-              ))}
+      {/* 3 Architecture Metric Cards */}
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+        <div className="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800/80 flex flex-col justify-between h-[42px] text-left">
+          <span className="text-[6.5px] text-slate-500 font-bold uppercase tracking-wider">IndexedDB Storage</span>
+          <div className="flex items-baseline justify-between leading-none">
+            <span className="text-[10px] font-black text-emerald-400 font-mono">1.4 MB</span>
+            <span className="text-[6.5px] text-slate-500 font-mono">{sqliteRows} rows</span>
+          </div>
+        </div>
+        <div className="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800/80 flex flex-col justify-between h-[42px] text-left">
+          <span className="text-[6.5px] text-slate-500 font-bold uppercase tracking-wider">Jira Cloud Sync</span>
+          <div className="flex items-baseline justify-between leading-none">
+            <span className="text-[10px] font-black text-sky-400 font-mono">727 Issues</span>
+            <span className="text-[6.5px] text-slate-500 font-mono">jiraSync</span>
+          </div>
+        </div>
+        <div className="bg-slate-900/60 p-1.5 rounded-lg border border-slate-800/80 flex flex-col justify-between h-[42px] text-left">
+          <span className="text-[6.5px] text-slate-500 font-bold uppercase tracking-wider">Release Pipeline</span>
+          <div className="flex items-baseline justify-between leading-none">
+            <span className="text-[10px] font-black text-indigo-400 font-mono">Stage 6/7</span>
+            <span className="text-[6.5px] text-indigo-400/80 font-mono">Testing</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Jira Two-Way Sync Panel */}
+      <div className="bg-slate-900/50 rounded-lg border border-slate-800/90 p-2 sm:p-2.5 flex flex-col gap-1.5 text-left">
+        <div className="flex justify-between items-center text-[7px] font-mono">
+          <div className="flex items-center gap-1.5">
+            <span className="px-1 py-0.2 rounded bg-sky-500/20 text-sky-300 font-bold text-[6px]">JIRA TICKET</span>
+            <span className="text-slate-200 font-bold">CIM-482</span>
+            <span className="text-slate-500 truncate max-w-[120px] sm:max-w-[160px]">REST Transitions & ADF Sync</span>
+          </div>
+          <span className="text-slate-500 text-[6.5px] font-mono">Cloud REST v3</span>
+        </div>
+
+        <div className="bg-slate-950/70 p-2 rounded border border-slate-850 flex flex-col gap-1.5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1 text-[7px] font-mono">
+              <span className="text-slate-400">Status:</span>
+              <span className="px-1 py-0.2 rounded bg-slate-800 text-slate-300 font-medium">In Progress</span>
+              <ArrowRight size={8} className="text-slate-600" />
+              <span className={`px-1 py-0.2 rounded font-bold transition-all duration-300 ${
+                syncState === 'synced'
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+              }`}>
+                Ready for QA
+              </span>
+            </div>
+
+            <div className={`px-1.5 py-0.5 rounded text-[6.5px] font-mono font-bold flex items-center gap-1 transition-all duration-300 ${
+              syncState === 'syncing'
+                ? 'bg-amber-500 text-slate-950'
+                : syncState === 'synced'
+                ? 'bg-emerald-500/20 text-emerald-400'
+                : 'bg-sky-500/20 text-sky-300'
+            }`}>
+              {syncState === 'syncing' ? (
+                <>
+                  <RefreshCw size={7} className="animate-spin" />
+                  <span>Syncing to Jira...</span>
+                </>
+              ) : syncState === 'synced' ? (
+                <>
+                  <CheckCircle2 size={7} />
+                  <span>204 Confirmed</span>
+                </>
+              ) : (
+                <span>jiraPending: 1</span>
+              )}
             </div>
           </div>
-        ))}
+
+          <div className="text-[6.5px] font-mono text-slate-400 bg-slate-900/60 p-1 rounded border border-slate-800/60 flex items-center gap-1.5">
+            <span className="text-indigo-400 font-bold select-none">[ADF]</span>
+            <span className="truncate text-slate-300">
+              {syncState === 'synced'
+                ? '✓ Comment posted & verified in Jira issue activity stream'
+                : 'Queued comment: "E2E regression passed on build v3.1.0-rc2"'}
+            </span>
+          </div>
+        </div>
       </div>
 
-      <div className="bg-slate-900/60 p-2 rounded-lg border border-slate-800/80 text-left">
-        <div className="flex justify-between items-center text-[7px] font-mono text-slate-500 mb-1">
-          <span>Completion Rate</span>
-          <span>{completion}%</span>
+      {/* Release Points Accordion & Progress */}
+      <div className="bg-slate-900/60 p-2 sm:p-2.5 rounded-lg border border-slate-800/80 text-left space-y-1.5">
+        <div className="flex justify-between items-center text-[7px] font-mono">
+          <span className="text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1">
+            <Layers size={8} className="text-sky-400" />
+            Release Points (Readiness)
+          </span>
+          <span className="text-emerald-400 font-bold">
+            {completedCount}/{checklist.length} Complete ({progressPct}%)
+          </span>
         </div>
-        <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-slate-850">
-          <div className="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-700" style={{ width: `${completion}%` }} />
+
+        <div className="space-y-1">
+          {[
+            { key: 'CIM-482', text: 'Live Jira REST API v3 transitions & ADF comment engine', done: checklist[0] },
+            { key: 'SQL-102', text: 'SQLite WebAssembly schema v3 with IndexedDB byte durability', done: checklist[1] },
+            { key: 'REL-310', text: '7-stage pipeline verification & scheduled daily background backup', done: checklist[2] }
+          ].map((item, idx) => (
+            <div key={idx} className="flex items-center justify-between text-[7px] font-mono">
+              <div className="flex items-center gap-1.5 truncate max-w-[210px] sm:max-w-[270px]">
+                <span className={`w-2.5 h-2.5 rounded flex items-center justify-center text-[6px] font-bold ${
+                  item.done ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-500'
+                }`}>
+                  {item.done ? '✓' : ''}
+                </span>
+                <span className="text-slate-400 font-bold">{item.key}:</span>
+                <span className={`truncate ${item.done ? 'text-slate-400' : 'text-slate-200 font-medium'}`}>{item.text}</span>
+              </div>
+              <span className={`text-[6px] uppercase font-bold px-1 py-0.2 rounded ${item.done ? 'text-emerald-400' : 'text-amber-400 bg-amber-500/10'}`}>
+                {item.done ? 'DONE' : 'IN QA'}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden border border-slate-850 mt-1">
+          <div
+            className="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-500 rounded-full transition-all duration-700"
+            style={{ width: `${progressPct}%` }}
+          />
         </div>
       </div>
     </div>
