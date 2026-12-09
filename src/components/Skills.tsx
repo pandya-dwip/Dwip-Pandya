@@ -1,405 +1,106 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, Cpu, Network, Code, Database, Layers, BarChart3, GitBranch } from 'lucide-react';
+import { skills } from '../data/content';
+import SectionHead from './SectionHead';
 
-interface Skill {
-  name: string;
-  category: 'Testing & Automation' | 'Languages & Databases' | 'Frameworks & Backend' | 'Tools & Platforms';
-  logoSlug?: string;
-  iconName: 'testing' | 'automation' | 'api' | 'languages' | 'databases' | 'development' | 'reporting' | 'tools';
-  desc: string;
-  logs: string[];
-}
-
-const skillsData: Skill[] = [
-  // Testing & Automation
-  {
-    name: 'Manual Testing',
-    category: 'Testing & Automation',
-    iconName: 'testing',
-    desc: 'Functional and manual QA validation processes.',
-    logs: [
-      'Manual Testing',
-      'Functional Positive & Negative Testing',
-      'Smoke & Regression Testing',
-      'Sanity Testing',
-      'Exploratory Testing',
-      'End-to-End (E2E) Testing',
-    ]
-  },
-  {
-    name: 'Playwright',
-    category: 'Testing & Automation',
-    logoSlug: 'playwright',
-    iconName: 'automation',
-    desc: 'E2E cross-browser web automation scripting.',
-    logs: [
-      'Playwright (JavaScript, TypeScript, Python)',
-      'Page Object Model (POM)',
-      'UI Automation Framework Design',
-      'Locators & Wait Strategies',
-      'Continuous E2E Quality Gates & HTML Reports'
-    ]
-  },
-  {
-    name: 'flutter_test',
-    category: 'Testing & Automation',
-    logoSlug: 'flutter',
-    iconName: 'automation',
-    desc: 'Flutter mobile application integration testing.',
-    logs: [
-      'flutter_test & integration_test',
-      'Mobile Application Automation',
-      'Android & iOS E2E Testing Flows'
-    ]
-  },
-  {
-    name: 'Postman & API Testing',
-    category: 'Testing & Automation',
-    logoSlug: 'postman',
-    iconName: 'api',
-    desc: 'REST API endpoint test suite automation.',
-    logs: [
-      'Postman Collections & Scripts',
-      'REST API Testing',
-      'API Automation',
-      'Response & Schema Validation',
-      'Token-based Auth Testing'
-    ]
-  },
-
-  // Languages & Databases
-  {
-    name: 'JavaScript',
-    category: 'Languages & Databases',
-    logoSlug: 'javascript',
-    iconName: 'languages',
-    desc: 'Core language for web and playwright scripting.',
-    logs: [
-      'JavaScript Scripting',
-      'Asynchronous Programming'
-    ]
-  },
-  {
-    name: 'TypeScript',
-    category: 'Languages & Databases',
-    logoSlug: 'typescript',
-    iconName: 'languages',
-    desc: 'Type-safe automation wrapper configurations.',
-    logs: [
-      'TypeScript Compilers',
-      'Strict Type Assertions'
-    ]
-  },
-  {
-    name: 'Python',
-    category: 'Languages & Databases',
-    logoSlug: 'python',
-    iconName: 'languages',
-    desc: 'Automated telemetry polling and data listeners.',
-    logs: [
-      'Python Automation Scripting',
-      'PyTest Framework Execution'
-    ]
-  },
-  {
-    name: 'PHP',
-    category: 'Languages & Databases',
-    logoSlug: 'php',
-    iconName: 'languages',
-    desc: 'Backend scripting and troubleshoot routines.',
-    logs: [
-      'PHP Script Execution',
-      'Troubleshooting Codebases'
-    ]
-  },
-  {
-    name: 'MySQL & Databases',
-    category: 'Languages & Databases',
-    logoSlug: 'mysql',
-    iconName: 'databases',
-    desc: 'Relational data structures & validation queries.',
-    logs: [
-      'MySQL Databases',
-      'SQL Query Validation'
-    ]
-  },
-
-  // Frameworks & Backend
-  {
-    name: 'Laravel',
-    category: 'Frameworks & Backend',
-    logoSlug: 'laravel',
-    iconName: 'development',
-    desc: 'Backend software architecture and MVC platforms.',
-    logs: [
-      'Laravel Framework',
-      'Backend Debugging',
-      'MVC Architecture',
-      'REST API Integration'
-    ]
-  },
-  {
-    name: 'React',
-    category: 'Frameworks & Backend',
-    logoSlug: 'react',
-    iconName: 'development',
-    desc: 'Component-based UI library for modern web applications.',
-    logs: []
-  },
-  {
-    name: 'Test Management & Reporting',
-    category: 'Frameworks & Backend',
-    iconName: 'reporting',
-    desc: 'QA run diagnostics and custom spreadsheets.',
-    logs: [
-      'Custom Test Reporting Platform',
-      'Excel & Google Sheets Reporting',
-      'Module-wise Analytics',
-      'Severity/Priority Dashboards'
-    ]
-  },
-
-  // Tools & Platforms
-  {
-    name: 'GitHub Actions & CI/CD',
-    category: 'Tools & Platforms',
-    logoSlug: 'githubactions',
-    iconName: 'tools',
-    desc: 'Enterprise CI/CD pipelines & self-healing rollback automation.',
-    logs: [
-      'GitHub Actions Workflows',
-      'Automated Quality Gates & Threshold Evaluation',
-      'Self-Healing Commit Rollbacks (git revert & gh cli)',
-      'Vercel Zero-Downtime Deployment Guards'
-    ]
-  },
-  {
-    name: 'Git',
-    category: 'Tools & Platforms',
-    logoSlug: 'git',
-    iconName: 'tools',
-    desc: 'Distributed version control & branching workflows.',
-    logs: [
-      'Git Version Control',
-      'Branching & Merging workflows'
-    ]
-  },
-  {
-    name: 'GitLab',
-    category: 'Tools & Platforms',
-    logoSlug: 'gitlab',
-    iconName: 'tools',
-    desc: 'CI/CD pipeline test sweeps and parallel builds.',
-    logs: [
-      'GitLab Pipelines',
-      'Continuous Integration setups'
-    ]
-  },
-  {
-    name: 'JIRA',
-    category: 'Tools & Platforms',
-    logoSlug: 'jira',
-    iconName: 'tools',
-    desc: 'Agile defect logging and trace metrics.',
-    logs: [
-      'JIRA Ticket Trackers',
-      'Agile Sprint boards'
-    ]
-  },
-  {
-    name: 'ClickUp',
-    category: 'Tools & Platforms',
-    logoSlug: 'clickup',
-    iconName: 'tools',
-    desc: 'Defect prioritization and task mapping.',
-    logs: [
-      'ClickUp Dashboards',
-      'QA Timeline Tracking'
-    ]
-  },
-  {
-    name: 'Trello',
-    category: 'Tools & Platforms',
-    logoSlug: 'trello',
-    iconName: 'tools',
-    desc: 'Sprint tasks boards and bug tracking.',
-    logs: [
-      'Trello Kanban Boards',
-      'Sprint Task mapping'
-    ]
-  },
-  {
-    name: 'Bitbucket',
-    category: 'Tools & Platforms',
-    logoSlug: 'bitbucket',
-    iconName: 'tools',
-    desc: 'Repository access controls and code merges.',
-    logs: [
-      'Bitbucket PR reviews',
-      'Diff Inspection screens'
-    ]
-  },
-  {
-    name: 'Vite',
-    category: 'Tools & Platforms',
-    logoSlug: 'vite',
-    iconName: 'tools',
-    desc: 'Next-generation frontend tooling and fast dev servers.',
-    logs: []
-  }
-];
-
-const categories = [
-  'Testing & Automation',
-  'Languages & Databases',
-  'Frameworks & Backend',
-  'Tools & Platforms'
-] as const;
+const MARQUEE = ['Playwright', 'TypeScript', 'Flutter', 'Postman', 'SQL', 'Python', 'GitHub Actions', 'JavaScript'];
 
 export default function Skills() {
-  const [activeTab, setActiveTab] = useState<typeof categories[number]>('Testing & Automation');
-
-  const filteredSkills = skillsData.filter(skill => skill.category === activeTab);
-
-  const renderSkillIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'testing': return <Shield className="w-6 h-6 text-brand-primary" />;
-      case 'automation': return <Cpu className="w-6 h-6 text-brand-secondary" />;
-      case 'api': return <Network className="w-6 h-6 text-brand-accent" />;
-      case 'languages': return <Code className="w-6 h-6 text-emerald-400" />;
-      case 'databases': return <Database className="w-6 h-6 text-cyan-400" />;
-      case 'development': return <Layers className="w-6 h-6 text-rose-400" />;
-      case 'reporting': return <BarChart3 className="w-6 h-6 text-amber-400" />;
-      case 'tools': return <GitBranch className="w-6 h-6 text-indigo-400" />;
-      default: return <Code className="w-6 h-6 text-brand-primary" />;
-    }
-  };
+  const all = skills.flatMap((g) => g.skills.map((s) => ({ ...s, group: g.group })));
+  const [active, setActive] = useState(all[0]);
 
   return (
-    <section
-      id="skills"
-      className="relative min-h-screen w-full flex items-center justify-center py-24 px-6 md:px-12 bg-brand-surface/25 overflow-hidden"
-    >
-      {/* Background blobs */}
-      <div className="absolute w-[35vw] h-[35vw] rounded-full bg-blue-500/5 glow-blob top-12 right-12 pointer-events-none" />
-      <div className="absolute w-[40vw] h-[40vw] rounded-full bg-brand-accent/5 glow-blob bottom-12 left-12 pointer-events-none" />
-
-      <div className="max-w-7xl w-full mx-auto relative z-10">
-
-        {/* Section Header */}
-        <div className="text-left mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-px w-8 bg-brand-primary" />
-              <span className="text-xs font-mono font-bold tracking-widest text-brand-primary uppercase">Expertise</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-brand-text">
-              Technical Arsenal.
-            </h2>
-          </div>
-
-          {/* Interactive Navigation Tabs */}
-          <div className="flex overflow-x-auto scrollbar-none flex-nowrap md:flex-wrap items-center gap-2 p-1.5 rounded-2xl glass-nav border border-brand-border/60 max-w-full self-start md:self-auto">
-            {categories.map((cat) => {
-              const isActive = activeTab === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveTab(cat)}
-                  className={`relative px-4 py-2 text-xs font-bold tracking-wide transition-colors duration-300 rounded-xl select-none cursor-pointer ${isActive ? 'text-brand-text' : 'text-brand-text-muted hover:text-brand-text'
-                    }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="skillsActiveTab"
-                      transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-                      className="absolute inset-0 bg-brand-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.03)] border border-brand-border/65 z-[-1]"
-                    />
-                  )}
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Tab content panel */}
-        <div className="min-h-[380px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {filteredSkills.map((skill, index) => (
-                <div
-                  key={index}
-                  className="group glass-panel border border-brand-border/60 hover:border-brand-primary/30 hover:shadow-[0_8px_30px_rgba(var(--color-brand-primary),0.03)] rounded-2xl p-6 flex flex-col items-start gap-5 transition-all duration-300 text-left h-full"
-                >
-                  <div className="flex items-center gap-4">
-                    {/* Brand Logo Container */}
-                    <div className="p-3 rounded-xl bg-brand-surface border border-brand-border/70 group-hover:scale-105 transition-transform duration-300 shrink-0 shadow-sm flex items-center justify-center w-[52px] h-[52px]">
-                      {skill.logoSlug === 'playwright' ? (
-                        <img
-                          src="https://playwright.dev/img/playwright-logo.svg"
-                          alt="Playwright Icon"
-                          className="w-7 h-7 object-contain"
-                          loading="lazy"
-                        />
-                      ) : skill.logoSlug === 'flutter' ? (
-                        <img
-                          src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg"
-                          alt="Flutter Icon"
-                          className="w-7 h-7 object-contain"
-                          loading="lazy"
-                        />
-                      ) : skill.logoSlug ? (
-                        <img
-                          src={`https://cdn.simpleicons.org/${skill.logoSlug}`}
-                          alt={`${skill.name} Icon`}
-                          className="w-7 h-7 object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        renderSkillIcon(skill.iconName)
-                      )}
-                    </div>
-
-                    {/* Skill Details */}
-                    <div className="space-y-0.5">
-                      <h3 className="text-base font-extrabold text-brand-text tracking-tight group-hover:text-brand-primary transition-colors duration-300">
-                        {skill.name}
-                      </h3>
-                      <p className="text-[11px] text-brand-text-muted leading-normal font-normal">
-                        {skill.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Logs Section (Only for Testing & Automation) */}
-                  {skill.category === 'Testing & Automation' && skill.logs && skill.logs.length > 0 && (
-                    <div className="w-full flex-grow flex flex-col gap-1.5 bg-slate-950/40 dark:bg-slate-950/80 p-3.5 rounded-xl border border-brand-border/40 max-h-[220px] overflow-y-auto scrollbar-thin">
-                      {skill.logs.map((log, lIdx) => (
-                        <div
-                          key={lIdx}
-                          className="font-mono text-[11px] sm:text-xs text-slate-200 dark:text-slate-200 py-1 border-b border-brand-border/10 last:border-b-0 flex items-start gap-1.5 leading-normal"
-                        >
-                          <span className="text-brand-primary font-bold select-none mt-0.5">&gt;</span>
-                          <span className="whitespace-normal break-words">{log}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+    <section id="skills" data-clip data-theme="light" className="relative overflow-x-clip bg-paper py-24 text-ink md:py-36">
+      {/* Marquee band */}
+      <div className="mb-20 overflow-hidden border-y border-ink/15 py-4 md:mb-28" aria-hidden>
+        <div className="marquee-track flex w-max">
+          {[0, 1].map((k) => (
+            <div key={k} className="flex shrink-0">
+              {MARQUEE.map((w) => (
+                <span key={w} className="display flex items-center px-6 text-[clamp(3rem,8vw,7rem)] uppercase">
+                  {w}
+                  <span className="ml-12 inline-block h-3 w-3 rounded-full bg-signal" />
+                </span>
               ))}
-            </motion.div>
-          </AnimatePresence>
+            </div>
+          ))}
         </div>
+      </div>
 
+      <div className="gutter">
+        <SectionHead
+          index="03"
+          label="Skills"
+          title={<>Test<br />matrix.</>}
+          aside={<span>{all.length} capabilities</span>}
+        />
+
+        <div className="grid gap-16 lg:grid-cols-12">
+          <div className="space-y-16 lg:col-span-7">
+            {skills.map((g) => (
+              <div key={g.group} data-reveal="up">
+                <h3 className="label mb-2 flex justify-between text-ink/60">
+                  <span>{g.group}</span>
+                  <span>{String(g.skills.length).padStart(2, '0')}</span>
+                </h3>
+                <ul>
+                  {g.skills.map((s) => {
+                    const on = active.name === s.name;
+                    return (
+                      <li key={s.name} className="border-t border-ink/15">
+                        <button
+                          onMouseEnter={() => setActive({ ...s, group: g.group })}
+                          onFocus={() => setActive({ ...s, group: g.group })}
+                          onClick={() => setActive({ ...s, group: g.group })}
+                          aria-pressed={on}
+                          className="group flex w-full items-baseline justify-between gap-4 py-4 text-left"
+                        >
+                          <span
+                            className={`text-[clamp(1.5rem,3vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] transition-all duration-500 ease-expo ${
+                              on ? 'translate-x-3 text-signal lg:translate-x-6' : 'group-hover:translate-x-2'
+                            }`}
+                          >
+                            {s.name}
+                          </span>
+                          <span className="font-mono text-xs text-ink/50">{s.notes.length} checks</span>
+                        </button>
+                        <p className="-mt-1 pb-4 font-mono text-xs leading-relaxed text-ink/60 lg:sr-only">
+                          {s.notes.join(' · ')}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Inspector — desktop only, mirrors the hovered/focused skill */}
+          <aside className="hidden lg:col-span-5 lg:block" aria-hidden>
+            <div className="theme-reset sticky top-28 rounded-lg border border-paper/10 bg-ink p-8 text-paper">
+              <div className="label flex justify-between text-paper/50">
+                <span>inspector</span>
+                <span>{active.group}</span>
+              </div>
+              <p className="mt-10 font-mono text-sm text-paper/50">
+                describe(<span className="text-pass">'{active.name}'</span>)
+              </p>
+              <p key={active.name} className="display line-in mt-3 text-[clamp(3rem,5vw,5rem)] uppercase">
+                {active.name}
+              </p>
+              <ul key={`${active.name}-notes`} className="mt-10 space-y-3 border-t border-paper/15 pt-6 font-mono text-sm">
+                {active.notes.map((n, i) => (
+                  <li key={n} className="line-in flex gap-3" style={{ animationDelay: `${i * 70}ms` }}>
+                    <span className="text-pass">✓</span>
+                    <span className="text-paper/85">{n}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-10 font-mono text-xs text-pass">
+                {active.notes.length} passing
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   );

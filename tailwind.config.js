@@ -1,45 +1,28 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Pinned horizontal case studies; keep in sync with HSCROLL in src/components/Projects.tsx
+        hscroll: { raw: '(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)' },
+      },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Outfit', 'Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'Space Mono', 'monospace'],
+        sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        brand: {
-          primary: 'rgb(var(--color-brand-primary) / <alpha-value>)',
-          secondary: 'rgb(var(--color-brand-secondary) / <alpha-value>)',
-          accent: 'rgb(var(--color-brand-accent) / <alpha-value>)',
-          success: 'rgb(var(--color-brand-success) / <alpha-value>)',
-          warning: 'rgb(var(--color-brand-warning) / <alpha-value>)',
-          danger: 'rgb(var(--color-brand-danger) / <alpha-value>)',
-          bg: 'rgb(var(--color-bg) / <alpha-value>)',
-          surface: 'rgb(var(--color-surface) / <alpha-value>)',
-          text: 'rgb(var(--color-text) / <alpha-value>)',
-          'text-muted': 'rgb(var(--color-text-muted) / <alpha-value>)',
-          border: 'rgb(var(--color-border) / <alpha-value>)',
-        },
+        // ink/paper are CSS variables so dark mode can swap them per section (see index.css)
+        ink: { DEFAULT: 'rgb(var(--ink) / <alpha-value>)', 2: '#171714' },
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        signal: '#FF5A1F',
+        pass: '#C6F24E',
       },
-      animation: {
-        'float-slow': 'float 8s ease-in-out infinite',
-        'float-medium': 'float 5s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'spin-slow': 'spin 20s linear infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translate(0px, 0px) rotate(0deg)' },
-          '33%': { transform: 'translate(5px, -10px) rotate(1deg)' },
-          '66%': { transform: 'translate(-5px, -5px) rotate(-1deg)' },
-        }
+      transitionTimingFunction: {
+        expo: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },
   plugins: [],
-}
+};

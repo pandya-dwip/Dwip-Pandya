@@ -1,49 +1,65 @@
-import { Mail } from 'lucide-react';
-import { GitHubIcon, LinkedInIcon } from './BrandIcons';
+import { ArrowUp } from 'lucide-react';
+import { nav, profile } from '../data/content';
+import { scrollToId } from '../lib/motion';
+import useMagnetic from '../hooks/useMagnetic';
+import LocalTime from './LocalTime';
 
 export default function Footer() {
+  const topRef = useMagnetic<HTMLButtonElement>(0.4);
+
   return (
-    <footer className="w-full py-12 px-6 md:px-12 bg-brand-surface/10 relative overflow-hidden">
-      {/* Subtle Gradient Line Divider */}
-      <div className="max-w-7xl mx-auto w-full h-[1px] bg-gradient-to-r from-transparent via-brand-border to-transparent mb-10" />
-
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6 relative z-10">
-        
-        {/* Left Side: Copyright */}
-        <div className="text-left text-xs sm:text-sm text-brand-text-muted">
-          <p>© {new Date().getFullYear()} Dwip Pandya. All rights reserved.</p>
-          <p className="text-[11px] font-mono opacity-50 mt-1 uppercase tracking-wider">Quality Engineering</p>
+    <footer className="relative overflow-hidden border-t border-paper/10 bg-ink pt-20 text-paper">
+      <div className="gutter grid grid-cols-2 gap-10 md:grid-cols-12">
+        <nav aria-label="Footer" className="md:col-span-3">
+          <p className="label mb-4 text-paper/50">Index</p>
+          <ul className="space-y-1.5">
+            {nav.map((n) => (
+              <li key={n.id}>
+                <a
+                  href={`#${n.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToId(n.id);
+                  }}
+                  className="link-draw"
+                >
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="md:col-span-3">
+          <p className="label mb-4 text-paper/50">Elsewhere</p>
+          <ul className="space-y-1.5">
+            <li><a className="link-draw" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a className="link-draw" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a className="link-draw" href={`mailto:${profile.email}`}>Email</a></li>
+          </ul>
         </div>
-
-        {/* Right Side: Social links */}
-        <div className="flex items-center gap-4 text-brand-text-muted">
-          <a 
-            href="https://github.com/pandya-dwip" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="magnetic hover:text-brand-primary transition-colors duration-300"
-            aria-label="GitHub Profile"
-          >
-            <GitHubIcon size={18} />
-          </a>
-          <a 
-            href="https://linkedin.com/in/pandya-dwip" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="magnetic hover:text-brand-primary transition-colors duration-300"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedInIcon size={18} />
-          </a>
-          <a 
-            href="mailto:aydnapdwip@gmail.com" 
-            className="magnetic hover:text-brand-primary transition-colors duration-300"
-            aria-label="Send Email"
-          >
-            <Mail size={18} />
-          </a>
+        <div className="md:col-span-3">
+          <p className="label mb-4 text-paper/50">Local time</p>
+          <p>{profile.location}</p>
+          <p className="text-paper/60"><LocalTime /></p>
         </div>
+        <div className="flex items-start md:col-span-3 md:justify-end">
+          <button
+            ref={topRef}
+            onClick={() => scrollToId('top')}
+            className="flex h-24 w-24 flex-col items-center justify-center gap-1 rounded-full border border-paper/25 transition-colors duration-500 hover:border-signal hover:bg-signal hover:text-ink"
+          >
+            <ArrowUp size={18} aria-hidden />
+            <span className="label">Top</span>
+          </button>
+        </div>
+      </div>
 
+      <p data-reveal="lines" className="display mt-20 select-none whitespace-nowrap text-center text-[23vw] uppercase leading-[0.78]" aria-hidden>
+        Dwip Pandya
+      </p>
+      <div className="gutter label flex flex-wrap justify-between gap-2 border-t border-paper/15 py-5 text-paper/50">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>All tests passing</span>
       </div>
     </footer>
   );
