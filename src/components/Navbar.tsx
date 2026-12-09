@@ -95,7 +95,7 @@ export default function Navbar() {
             aria-label="Dwip Pandya — back to top"
           >
             <span className="text-lg font-bold tracking-tight">Dwip Pandya</span>
-            <span className="label mt-1 opacity-70">QA · Automation · SDET</span>
+            <span className="label mt-1 opacity-70">Software QA · Automation</span>
           </a>
 
           <div className="pointer-events-auto flex items-center gap-6 lg:gap-9">

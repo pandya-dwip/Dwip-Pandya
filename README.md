@@ -1,6 +1,6 @@
 # Dwip Pandya — Software QA Engineer Portfolio
 
-Portfolio of **Dwip Pandya**, Software QA Engineer, QA Automation Engineer and SDET. Built with **React 19**, **TypeScript**, **Tailwind CSS**, **GSAP** and **Vite**. Hosted live at **[https://dwip.in](https://dwip.in)**.
+Portfolio of **Dwip Pandya**, Software QA Engineer and QA Automation Engineer. Built with **React 19**, **TypeScript**, **Tailwind CSS**, **GSAP** and **Vite**. Hosted live at **[https://dwip.in](https://dwip.in)**.
 
 ---
 

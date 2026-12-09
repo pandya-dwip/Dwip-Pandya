@@ -3,7 +3,7 @@
 
 export const profile = {
   name: 'Dwip Pandya',
-  roles: ['Software QA Engineer', 'QA Automation Engineer', 'SDET'],
+  roles: ['Software QA Engineer', 'QA Automation Engineer'],
   location: 'Ahmedabad, India',
   timeZone: 'Asia/Kolkata',
   careerStart: '2025-11-01', // start of QA career, drives the dynamic experience text
