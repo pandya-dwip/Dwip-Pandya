@@ -380,27 +380,27 @@ export const profileCard = {
 // Opening "AI QA agent" run (see QaLoader.tsx). A scripted animation: nothing here calls a real AI service,
 // and the mock app, findings and numbers are illustrative.
 export const qaRun = {
-  domain: 'findbug.in',
-  prompt: 'Hi, https://findbug.in — test this software and give me bug findings and enhancements.',
+  domain: 'dwip.in',
+  prompt: 'Hi, https://dwip.in — test this software and give me bug findings and enhancements.',
   agents: ['ChatGPT', 'Claude', 'Gemini', 'Copilot'] as const,
-  // One step per inspected element (data-qa in the mock app). locators / scenarios are added to the running totals.
+  // One step per inspected element of the real hero (target = CSS selector). locators / scenarios add to the totals.
   steps: [
-    { status: 'Analyzing DOM structure…', target: 'app', locator: "page.locator('main')", dom: 24, locators: 0, scenarios: 0 },
-    { status: 'Identifying input fields…', target: 'signin', locator: "getByRole('textbox')", locators: 6, scenarios: 3 },
-    { status: 'Locating login button…', target: 'login', locator: "getByRole('button', { name: 'Sign in' })", locators: 6, scenarios: 4, click: true },
-    { status: 'Validating element visibility…', target: 'cards', locator: "getByTestId('summary-cards')", locators: 6, scenarios: 5 },
+    { status: 'Analyzing DOM structure…', target: '#home', locator: "page.locator('#home')", dom: 24, locators: 0, scenarios: 0 },
+    { status: 'Identifying content…', target: `[data-locator="getByText('I break software on purpose')"]`, locator: "getByText('I break software on purpose')", locators: 6, scenarios: 3 },
+    { status: 'Detecting interactive elements…', target: `[data-locator="getByRole('link', { name: 'See the work' })"]`, locator: "getByRole('link', { name: 'See the work' })", locators: 6, scenarios: 4, click: true },
+    { status: 'Validating element visibility…', target: `[data-locator="getByRole('link', { name: 'Get in touch' })"]`, locator: "getByRole('link', { name: 'Get in touch' })", locators: 6, scenarios: 5 },
   ],
   // step = index of the step during which the finding surfaces. All findings count towards the totals;
   // only those marked toast pop up as a notification.
   findings: [
     { id: 'BUG-002', kind: 'bug', tag: 'High', text: 'Invalid credentials validation missing.', step: 1, target: 'email', toast: true },
-    { id: 'BUG-003', kind: 'bug', tag: 'Medium', text: 'Password visibility toggle not working.', step: 1, target: 'eye' },
+    { id: 'BUG-003', kind: 'bug', tag: 'Medium', text: 'Password visibility toggle not working.', step: 1, target: 'eye', toast: true },
     { id: 'ENH-003', kind: 'enh', tag: 'Forms', text: 'Improve form validation feedback.', step: 1 },
     { id: 'BUG-001', kind: 'bug', tag: 'Critical', text: 'Login button not responding.', step: 2, target: 'login', toast: true },
     { id: 'ENH-001', kind: 'enh', tag: 'UX', text: 'Improve login error messaging.', step: 2, toast: true },
     { id: 'ENH-002', kind: 'enh', tag: 'UX', text: 'Add loading indicator during authentication.', step: 2 },
     { id: 'BUG-004', kind: 'bug', tag: 'High', text: 'Dashboard data not loading.', step: 3, target: 'cards', toast: true },
     { id: 'BUG-005', kind: 'bug', tag: 'Low', text: 'Dropdown alignment issue detected.', step: 3, target: 'range' },
-    { id: 'ENH-004', kind: 'enh', tag: 'Responsive', text: 'Optimize responsive layout.', step: 3 },
+    { id: 'ENH-004', kind: 'enh', tag: 'Responsive', text: 'Optimize responsive layout.', step: 3, toast: true },
   ] as { id: string; kind: 'bug' | 'enh'; tag: string; text: string; step: number; target?: string; toast?: boolean }[],
 };

@@ -1,25 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
-import {
-  ArrowRight,
-  Bug,
-  ChartColumn,
-  ChevronDown,
-  CornerDownLeft,
-  Download,
-  EyeOff,
-  FolderKanban,
-  LayoutDashboard,
-  Lightbulb,
-  Lock,
-  Search,
-  Settings,
-} from 'lucide-react';
+import { ArrowRight, Bug, CornerDownLeft, Lightbulb } from 'lucide-react';
 import { qaRun } from '../data/content';
-import { gsap } from '../lib/motion';
+import { getLenis, gsap } from '../lib/motion';
 
-const STEP_FIRST = 0.9; // the DOM sweep gets a little longer than the rest
-const STEP = 0.8;
-const TOAST_HOLD = 1.9;
+const STEP_FIRST = 1.2; // the DOM sweep gets a little longer than the rest
+const STEP = 1.05;
+const TOAST_HOLD = 2.3;
 
 const bugs = qaRun.findings.filter((f) => f.kind === 'bug');
 const sum = (key: 'locators' | 'scenarios') => qaRun.steps.reduce((n, s) => n + s[key], 0);
@@ -39,11 +25,14 @@ const METRICS = [
 ] as const;
 
 // Toast positions around the browser window; cycled so a slot is free again before it is reused.
+// Scattered toast positions (phones: stacked on the right, clear of the bottom-left panel).
 const SLOTS = [
-  'right-2 top-[3%] lg:-right-14',
-  'left-2 top-[27%] lg:-left-16',
-  'right-2 top-[51%] lg:-right-20',
-  'right-2 top-[75%] lg:-right-10',
+  'right-5 top-24 sm:right-[var(--gutter)]',
+  'right-5 top-48 sm:left-[38%] sm:right-auto sm:top-32',
+  'right-5 top-72 sm:right-[12%] sm:top-[52%]',
+  'right-5 top-[24rem] sm:left-[var(--gutter)] sm:right-auto sm:top-40',
+  'right-5 top-[30rem] sm:left-[30%] sm:right-auto sm:top-auto sm:bottom-24',
+  'right-5 top-32 sm:right-[var(--gutter)] sm:top-auto sm:bottom-32',
 ];
 
 /* Simple line glyphs that nod to each assistant (not the official marks). */
@@ -90,111 +79,6 @@ function AgentGlyph({ name }: { name: (typeof qaRun.agents)[number] }) {
   );
 }
 
-function MockApp() {
-  const nav = [
-    [LayoutDashboard, 'Dashboard'],
-    [FolderKanban, 'Projects'],
-    [ChartColumn, 'Reports'],
-    [Settings, 'Settings'],
-  ] as const;
-  const rows = [
-    ['#1042', 'Passed', '1m 12s'],
-    ['#1041', 'Failed', '58s'],
-    ['#1040', 'Passed', '1m 05s'],
-  ];
-  const field = 'mt-1 flex items-center rounded-md border border-ink/15 bg-paper px-2 py-1.5 lg:px-3 lg:py-2.5';
-  return (
-    <div className="flex text-[11px] sm:text-xs lg:text-sm">
-      <aside data-ui className="hidden w-36 shrink-0 flex-col gap-0.5 border-r border-ink/10 bg-ink/[0.03] p-3 sm:flex lg:w-52 lg:gap-1 lg:p-5">
-        <span className="mb-3 flex items-center gap-2 font-semibold lg:mb-5 lg:text-base">
-          <span className="grid h-5 w-5 place-items-center rounded bg-ink text-[9px] text-paper">fb</span>
-          findbug
-        </span>
-        {nav.map(([Icon, label], i) => (
-          <span
-            key={label}
-            className={`flex items-center gap-2 rounded-md px-2 py-1.5 lg:px-3 lg:py-2 ${i === 0 ? 'bg-ink text-paper' : 'text-ink/55'}`}
-          >
-            <Icon size={12} aria-hidden />
-            {label}
-          </span>
-        ))}
-      </aside>
-
-      <div className="min-w-0 flex-1 p-3 sm:p-4 lg:p-7">
-        <div data-ui className="flex items-center gap-1.5 sm:gap-2">
-          <span className="text-[13px] font-semibold sm:text-sm lg:text-xl">Dashboard</span>
-          <span className="ml-auto hidden items-center gap-1.5 rounded-md border border-ink/15 px-2 py-1 text-ink/45 md:flex">
-            <Search size={11} aria-hidden /> Search…
-          </span>
-          <span data-qa="range" className="ml-auto flex items-center gap-1 rounded-md border border-ink/15 px-2 py-1 md:ml-0">
-            Last 7 days <ChevronDown size={11} aria-hidden />
-          </span>
-          <span data-qa="export" className="flex items-center gap-1 rounded-md bg-ink px-2 py-1 text-paper">
-            <Download size={11} aria-hidden /> Export
-          </span>
-        </div>
-
-        <div data-ui data-qa="cards" className="mt-3 grid grid-cols-3 gap-2 lg:mt-6 lg:gap-4">
-          {[
-            ['Active users', '2,481', '+4.2%'],
-            ['Sessions', '9,120', '+1.8%'],
-          ].map(([label, value, delta]) => (
-            <div key={label} className="rounded-lg border border-ink/10 p-2 sm:p-3 lg:p-5">
-              <p className="text-[10px] lg:text-xs text-ink/50">{label}</p>
-              <p className="mt-1 text-sm font-semibold tabular-nums sm:text-lg lg:mt-2 lg:text-3xl">{value}</p>
-              <p className="text-[10px] lg:text-xs text-ink/40">{delta} this week</p>
-            </div>
-          ))}
-          <div className="rounded-lg border border-ink/10 p-2 sm:p-3 lg:p-5">
-            <p className="text-[10px] lg:text-xs text-ink/50">Revenue</p>
-            <span className="mt-2 block h-3 w-3/4 rounded bg-ink/10" />
-            <span className="mt-2 block h-2 w-1/2 rounded bg-ink/10" />
-          </div>
-        </div>
-
-        <div className="mt-3 grid gap-3 lg:mt-6 lg:gap-4 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-          <div data-ui data-qa="signin" className="rounded-lg border border-ink/10 p-3 lg:p-5">
-            <p className="font-semibold">Sign in</p>
-            <p className="mt-2 lg:mt-3 text-[10px] lg:text-xs text-ink/50">Email</p>
-            <div data-qa="email" className={`${field} text-ink/70`}>
-              qa@{qaRun.domain}
-            </div>
-            <p className="mt-2 lg:mt-3 text-[10px] lg:text-xs text-ink/50">Password</p>
-            <div data-qa="password" className={field}>
-              <span className="tracking-[0.2em]">••••••••</span>
-              <span data-qa="eye" className="ml-auto text-ink/40">
-                <EyeOff size={12} aria-hidden />
-              </span>
-            </div>
-            <div data-qa="login" className="mt-3 rounded-md bg-ink py-1.5 text-center lg:mt-5 lg:py-2.5 font-medium text-paper">
-              Sign in
-            </div>
-          </div>
-
-          <div data-ui data-qa="table" className="overflow-hidden rounded-lg border border-ink/10">
-            <div className="grid grid-cols-3 border-b border-ink/10 bg-ink/[0.03] px-3 py-2 text-[10px] uppercase tracking-wider lg:px-5 lg:py-3 text-ink/45">
-              <span>Run</span>
-              <span>Status</span>
-              <span className="text-right">Time</span>
-            </div>
-            {rows.map(([run, status, time]) => (
-              <div key={run} className="grid grid-cols-3 border-b border-ink/5 px-3 py-2 last:border-0 lg:px-5 lg:py-4">
-                <span className="font-mono">{run}</span>
-                <span className="flex items-center gap-1.5">
-                  <span className={`h-1.5 w-1.5 rounded-full ${status === 'Passed' ? 'bg-emerald-600' : 'bg-red-600'}`} />
-                  {status}
-                </span>
-                <span className="text-right tabular-nums text-ink/60">{time}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // Opening sequence: AI prompt → mock app inspection → findings → QA summary → portfolio unlocked.
 export default function QaLoader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
@@ -211,13 +95,11 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
     let alive = true;
     const el = root.current!;
     const $ = (s: string) => el.querySelector<HTMLElement>(s)!;
-    const app = $('[data-app]');
-
-    // Element box relative to the mock app, measured when a tween starts (layout is final by then).
-    const rect = (key: string) => {
-      const a = app.getBoundingClientRect();
-      const t = key === 'app' ? app.getBoundingClientRect() : $(`[data-qa="${key}"]`).getBoundingClientRect();
-      return { x: t.left - a.left, y: t.top - a.top, w: t.width, h: t.height };
+    // Element box in the viewport (clamped to it), measured when a tween starts.
+    const rect = (sel: string) => {
+      const t = document.querySelector(sel)!.getBoundingClientRect();
+      const top = Math.max(t.top, 0);
+      return { x: t.left, y: top, w: t.width, h: Math.max(Math.min(t.bottom, window.innerHeight) - top, 0) };
     };
 
     const n = { dom: 0, loc: 0, run: 0, bug: 0, enh: 0, pct: 0 };
@@ -229,7 +111,7 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
     };
 
     const ctx = gsap.context(() => {
-      gsap.set('[data-env], [data-summary], [data-toast], [data-qa-pin], [data-box], [data-ai-cursor], [data-ripple], [data-scanline]', {
+      gsap.set('[data-summary], [data-toast], [data-box], [data-ai-cursor], [data-ripple]', {
         autoAlpha: 0,
       });
 
@@ -244,11 +126,8 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
       // timeScale: the whole run plays 1.3× faster than the times below.
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } }).timeScale(1.3);
       timeline.current = tl;
-      const phase = $('[data-phase]');
-      const setPhase = (t: string, at: number | string) => tl.call(() => (phase.textContent = t), [], at);
 
       // 1 — AI workspace
-      setPhase('01 / Prompt', 0);
       tl.from('[data-ws-head]', { autoAlpha: 0, y: 12, duration: 0.6 }, 0.1)
         .from('[data-agent]', { autoAlpha: 0, y: 24, scale: 0.85, stagger: 0.09, duration: 0.8, ease: 'back.out(1.7)' }, 0.2)
         .from('[data-wire]', { autoAlpha: 0, duration: 0.8 }, 0.6)
@@ -259,7 +138,7 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
       const prompt = qaRun.prompt;
       let t = 0.75;
       for (let i = 1; i <= prompt.length; i++) {
-        t += 0.017 + Math.random() * 0.014 + (/[,—.]/.test(prompt[i - 1]) ? 0.1 : 0);
+        t += 0.024 + Math.random() * 0.016 + (/[,—.]/.test(prompt[i - 1]) ? 0.14 : 0);
         tl.call(() => (typed.textContent = prompt.slice(0, i)), [], t);
       }
 
@@ -272,26 +151,23 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
         .call(() => ($('[data-ws-status]').textContent = `Agent dispatched → ${qaRun.domain}`), [], enter + 0.1)
         .to('[data-ws]', { autoAlpha: 0, y: -24, scale: 0.97, duration: 0.4, ease: 'power2.in' }, enter + 0.35);
 
-      // 3 — the dummy app inside a browser window
-      const env = enter + 0.7;
-      setPhase('02 / Inspect', env);
-      tl.set('[data-env]', { autoAlpha: 1 }, env)
-        .from('[data-browser]', { autoAlpha: 0, y: 48, scale: 0.96, duration: 1, ease: 'expo.out' }, env)
-        .from('[data-ui]', { autoAlpha: 0, y: 10, stagger: 0.05, duration: 0.5 }, env + 0.35)
-        .from('[data-qa-panel]', { autoAlpha: 0, x: -24, duration: 0.7 }, env + 0.7)
-        .to('[data-ai-cursor]', { autoAlpha: 1, duration: 0.4 }, env + 1);
+      // 3 — the dark workspace fades away: the agent now inspects the real hero, which starts its intro
+      const reveal = enter + 0.35;
+      tl.to(el, { backgroundColor: 'rgba(13,13,11,0)', duration: 0.6, ease: 'power2.inOut' }, reveal)
+        .to('[data-grid], [data-topbar], [data-skip]', { autoAlpha: 0, duration: 0.5 }, reveal)
+        .call(() => { onDone(); getLenis()?.stop(); }, [], reveal)
+        .from('[data-qa-panel]', { autoAlpha: 0, x: -24, duration: 0.7 }, reveal + 0.6)
+        .to('[data-ai-cursor]', { autoAlpha: 1, duration: 0.4 }, reveal + 1);
 
       // 4 — scanning + locator detection, 5 — findings, 6 — live metrics
-      const scan = env + 0.6;
+      const scan = reveal + 1.2; // let the hero intro settle first
       const at = (i: number) => scan + (i === 0 ? 0 : STEP_FIRST + (i - 1) * STEP);
-      const scanEnd = at(qaRun.steps.length) + 0.1;
+      const scanEnd = at(qaRun.steps.length) + 0.6; // the last toasts get time to be read
       const status = $('[data-status-text]');
       const cursorLabel = $('[data-cursor-label]');
       const tag = $('[data-tag]');
 
-      tl.to(n, { pct: 100, duration: scanEnd - scan, ease: 'none', onUpdate: paint }, scan)
-        .fromTo('[data-scanline]', { yPercent: -100, autoAlpha: 1 }, { yPercent: 340, duration: 1.6, ease: 'none', repeat: 1, immediateRender: false }, scan)
-        .to('[data-scanline]', { autoAlpha: 0, duration: 0.3 }, scan + 3);
+      tl.to(n, { pct: 100, duration: scanEnd - scan, ease: 'none', onUpdate: paint }, scan);
 
       let loc = 0;
       let run = 0;
@@ -308,10 +184,10 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
             // Keep the cursor label and locator tag inside the window: flip them left near the right edge.
             const b = r();
             const cx = b.x + Math.min(b.w * 0.6, b.w - 10);
-            const flipLabel = cx + 20 + cursorLabel.offsetWidth > app.clientWidth;
+            const flipLabel = cx + 20 + cursorLabel.offsetWidth > window.innerWidth;
             cursorLabel.style.left = flipLabel ? 'auto' : '';
             cursorLabel.style.right = flipLabel ? '100%' : '';
-            const flipTag = b.x + tag.offsetWidth > app.clientWidth;
+            const flipTag = b.x + tag.offsetWidth > window.innerWidth;
             tag.style.left = flipTag ? 'auto' : '';
             tag.style.right = flipTag ? '0' : '';
             tag.style.top = b.y < 26 ? '4px' : '';
@@ -325,8 +201,8 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
             {
               x: () => r().x + Math.min(r().w * 0.6, r().w - 10),
               y: () => r().y + r().h * 0.55,
-              duration: 0.65,
-              ease: 'power3.inOut',
+              duration: 0.85,
+              ease: 'power2.inOut',
             },
             p,
           )
@@ -338,8 +214,8 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
               width: () => r().w + 6,
               height: () => r().h + 6,
               autoAlpha: 1,
-              duration: 0.55,
-              ease: 'power3.inOut',
+              duration: 0.75,
+              ease: 'power2.inOut',
             },
             p + 0.12,
           )
@@ -352,51 +228,36 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
 
       let bugCount = 0;
       let enhCount = 0;
-      let bugPin = 0;
-      let toastNo = 0;
       const perStep: Record<string, number> = {};
       qaRun.findings.forEach((f) => {
         // Toasts in a step are 0.4s apart; the silent findings tick the counters in between.
         const key = `${f.step}-${f.toast ? 't' : 's'}`;
         const j = (perStep[key] = (perStep[key] ?? -1) + 1);
-        const p = at(f.step) + (f.toast ? 0.3 + j * 0.4 : 0.45 + j * 0.15);
+        const p = at(f.step) + (f.toast ? 0.3 + j * 0.45 : 0.45 + j * 0.15);
         tl.set(n, { ...(f.kind === 'bug' ? { bug: ++bugCount } : { enh: ++enhCount }), onComplete: paint }, p);
         if (f.toast) {
           const toast = $(`[data-toast="${f.id}"]`);
-          const fromRight = SLOTS[toastNo++ % SLOTS.length].includes('right');
-          tl.fromTo(toast, { autoAlpha: 0, x: fromRight ? 28 : -28 }, { autoAlpha: 1, x: 0, duration: 0.45, immediateRender: false }, p)
-            .to(toast, { autoAlpha: 0, y: -10, duration: 0.35, ease: 'power2.in' }, p + TOAST_HOLD);
-        }
-        if (f.kind === 'bug' && f.target) {
-          const pin = el.querySelectorAll<HTMLElement>('[data-qa-pin]')[bugPin++];
-          tl.set(pin, { x: () => rect(f.target!).x + rect(f.target!).w - 7, y: () => rect(f.target!).y - 7 }, p).fromTo(
-            pin,
-            { scale: 0, autoAlpha: 0 },
-            { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'back.out(2.4)', immediateRender: false },
-            p,
-          );
+          tl.fromTo(toast, { autoAlpha: 0, x: 28 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, p)
+            .to(toast, { autoAlpha: 0, y: -10, duration: 0.5, ease: 'power2.inOut' }, p + TOAST_HOLD);
         }
       });
 
       // 7 — summary
       const summary = scanEnd + 0.1;
-      setPhase('03 / Report', summary);
       tl.to('[data-ai-cursor], [data-box], [data-toast]', { autoAlpha: 0, duration: 0.3 }, summary)
         .to('[data-qa-panel]', { autoAlpha: 0, y: 12, duration: 0.4 }, summary)
-        .to('[data-browser]', { scale: 0.94, autoAlpha: 0.2, filter: 'blur(3px)', duration: 0.9, ease: 'power2.inOut' }, summary)
-        .set('[data-summary]', { autoAlpha: 1 }, summary + 0.15)
+        .to('[data-summary]', { autoAlpha: 1, duration: 0.4 }, summary + 0.1)
         .from('[data-summary-card]', { autoAlpha: 0, y: 32, scale: 0.96, duration: 0.7, ease: 'expo.out' }, summary + 0.15)
         .fromTo('[data-ring]', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut', immediateRender: false }, summary + 0.25)
         .from('[data-sum-row]', { autoAlpha: 0, x: -12, stagger: 0.08, duration: 0.35 }, summary + 0.45)
         .from('[data-verified]', { autoAlpha: 0, y: 8, duration: 0.4 }, summary + 0.95);
 
-      // 8 — grid converges on the ring, then the loader lifts away to reveal the portfolio
-      const exit = summary + 1.8;
-      tl.addLabel('exit', exit - 0.6);
-      setPhase('04 / Unlocked', exit - 0.6);
-      tl.to('[data-grid]', { scale: 0.05, autoAlpha: 0, duration: 0.8, ease: 'expo.in' }, exit - 0.6)
+      // 8 — the overlay fades out, leaving the portfolio
+      const exit = summary + 2.1;
+      tl.addLabel('exit', exit - 0.4)
         .to('[data-ring-wrap]', { scale: 1.12, duration: 0.2, ease: 'power2.out', yoyo: true, repeat: 1 }, exit - 0.45)
-        .to(el, { yPercent: -100, duration: 1, ease: 'expo.inOut', onStart: onDone }, exit)
+        .call(onDone, [], exit - 0.39) // also covers Skip before the reveal
+        .to(el, { autoAlpha: 0, duration: 0.5, ease: 'power2.inOut', onComplete: () => getLenis()?.start() }, exit - 0.2)
         .set(el, { display: 'none' });
 
       document.fonts.ready.then(() => {
@@ -422,16 +283,15 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
   return (
     <div
       ref={root}
-      className="fixed inset-0 z-[100] overflow-hidden bg-ink text-paper"
+      className="pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-ink text-paper"
       role="status"
       aria-label="Loading portfolio"
     >
-      <p className="sr-only">Loading portfolio: a simulated AI QA agent is test-driving a demo app.</p>
+      <p className="sr-only">Loading portfolio: a simulated AI QA agent is inspecting the page.</p>
       <div data-grid className="qa-grid absolute inset-0" aria-hidden />
 
-      <div className="label absolute inset-x-0 top-0 z-10 flex justify-between p-[var(--gutter)] text-paper/60" aria-hidden>
+      <div data-topbar className="label absolute inset-x-0 top-0 z-10 flex justify-between p-[var(--gutter)] text-paper/60" aria-hidden>
         <span>$ qa-agent run --target {qaRun.domain}</span>
-        <span data-phase className="hidden sm:inline" />
       </div>
 
       {/* 1 — AI workspace */}
@@ -494,76 +354,42 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
         </div>
       </div>
 
-      {/* 2 — testing environment */}
-      <div data-env className="absolute inset-0 flex items-center justify-center px-[var(--gutter)] pb-16 pt-14" aria-hidden>
-        <div className="relative w-full max-w-[1000px] lg:max-w-[1180px]">
-          <div
-            data-browser
-            className="overflow-hidden rounded-xl border border-paper/15 bg-ink-2 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]"
-          >
-            <div className="flex items-center gap-3 border-b border-paper/10 px-3 py-2">
-              <span className="flex gap-1.5">
-                {[0, 1, 2].map((d) => (
-                  <span key={d} className="h-2.5 w-2.5 rounded-full bg-paper/20" />
-                ))}
-              </span>
-              <span className="flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-md bg-paper/[0.06] px-2.5 py-1 font-mono text-[11px] text-paper/70">
-                <Lock size={11} className="shrink-0" /> https://{qaRun.domain}/dashboard
-              </span>
-              <span className="label hidden items-center gap-1.5 text-pass sm:flex">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-pass" /> Agent attached
-              </span>
-            </div>
+      {/* 2 — agent overlays on the real hero */}
+      <div data-box className="absolute left-0 top-0 z-10 rounded-sm border border-signal bg-signal/[0.06]" aria-hidden>
+        <span
+          data-tag
+          className="absolute -top-6 left-0 max-w-[70vw] truncate whitespace-nowrap rounded-sm bg-signal px-1.5 py-0.5 font-mono text-[11px] text-ink"
+        />
+      </div>
+      <span data-ripple className="absolute -left-4 -top-4 z-20 h-8 w-8 rounded-full border-2 border-signal" aria-hidden />
+      <div data-ai-cursor className="absolute left-0 top-0 z-30 flex items-start" aria-hidden>
+        <svg viewBox="0 0 16 16" className="h-4 w-4 drop-shadow">
+          <path d="M1 1l5.5 13 2-5.5L14 6.5Z" fill="#FF5A1F" stroke="#0D0D0B" strokeWidth="1" strokeLinejoin="round" />
+        </svg>
+        <span
+          data-cursor-label
+          className="absolute left-4 top-3 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] text-paper shadow-lg"
+        />
+      </div>
 
-            <div data-app className="relative bg-paper text-ink">
-              <MockApp />
-
-              {/* Agent overlays */}
-              <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div
-                  data-scanline
-                  className="h-[30%] w-full border-b border-signal/60 bg-gradient-to-b from-transparent via-signal/[0.06] to-signal/[0.16]"
-                />
-              </div>
-              <div data-box className="pointer-events-none absolute left-0 top-0 z-10 rounded-sm border border-signal bg-signal/[0.06]">
-                <span
-                  data-tag
-                  className="absolute -top-6 left-0 max-w-[70vw] truncate whitespace-nowrap rounded-sm bg-signal px-1.5 py-0.5 font-mono text-[11px] text-ink"
-                />
-              </div>
-              {bugs.map((b, i) => (
-                <span
-                  key={b.id}
-                  data-qa-pin
-                  className="absolute left-0 top-0 z-20 grid h-4 w-4 place-items-center rounded-full bg-signal font-mono text-[9px] font-bold text-ink ring-2 ring-paper"
-                >
-                  {i + 1}
-                </span>
-              ))}
-              <span data-ripple className="absolute -left-4 -top-4 z-20 h-8 w-8 rounded-full border-2 border-signal" />
-              <div data-ai-cursor className="absolute left-0 top-0 z-30 flex items-start">
-                <svg viewBox="0 0 16 16" className="h-4 w-4 drop-shadow" aria-hidden>
-                  <path d="M1 1l5.5 13 2-5.5L14 6.5Z" fill="#FF5A1F" stroke="#0D0D0B" strokeWidth="1" strokeLinejoin="round" />
-                </svg>
-                <span
-                  data-cursor-label
-                  className="absolute left-4 top-3 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 font-mono text-[10px] text-paper shadow-lg"
-                />
-              </div>
-            </div>
-          </div>
-
+      <div>
           {/* Agent status panel */}
           <div
             data-qa-panel
-            className="mt-3 rounded-xl border border-paper/15 bg-ink/90 p-4 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur lg:absolute lg:-bottom-10 lg:-left-10 lg:mt-0 lg:w-64"
+            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] z-30 w-[min(16rem,calc(100vw-10rem))] rounded-xl border border-paper/15 bg-ink/90 p-4 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur"
           >
             <div className="label flex items-center justify-between text-paper/60">
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-signal" /> AI QA agent
               </span>
-              <span className="tabular-nums text-paper">
-                <span data-n="pct">0</span>%
+              <span className="flex items-center gap-3">
+                <span className="tabular-nums text-paper">
+                  <span data-n="pct">0</span>%
+                </span>
+                {/* Skip lives here once the page shows: the bottom-right corner belongs to the profile launcher */}
+                <button onClick={skip} className="pointer-events-auto text-paper/50 transition-colors hover:text-signal">
+                  Skip →
+                </button>
               </span>
             </div>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-paper/10">
@@ -572,7 +398,7 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
             <p data-status-text className="mt-3 truncate text-sm text-paper">
               Attaching to {qaRun.domain}…
             </p>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11px] lg:grid-cols-1">
+            <dl className="mt-3 grid gap-x-4 gap-y-1.5 font-mono text-[11px]">
               {METRICS.map(([key, label]) => (
                 <div key={key} className="flex items-baseline justify-between gap-2">
                   <dt className="truncate text-paper/50">{label}</dt>
@@ -595,32 +421,31 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
               <div
                 key={f.id}
                 data-toast={f.id}
-                className={`absolute z-40 w-[min(17rem,calc(100%-1rem))] rounded-lg border border-paper/15 border-l-2 bg-ink-2/95 p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur ${
+                className={`absolute z-40 w-[min(19rem,calc(100vw-2.5rem))] rounded-lg border border-ink/10 border-l-4 bg-paper text-ink p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] backdrop-blur ${
                   bug ? 'border-l-signal' : 'border-l-pass'
                 } ${SLOTS[i % SLOTS.length]}`}
               >
                 <div className="flex items-start gap-2.5">
                   <span
-                    className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md ${bug ? 'bg-signal/15 text-signal' : 'bg-pass/15 text-pass'}`}
+                    className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md ${bug ? 'bg-signal text-ink' : 'bg-ink text-pass'}`}
                   >
                     <Icon size={13} />
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider">
-                      <span className={bug ? 'text-signal' : 'text-pass'}>{f.id}</span>
-                      <span className="rounded-full border border-paper/15 px-1.5 py-px text-paper/60">{f.tag}</span>
+                      <span className={bug ? 'text-signal' : 'text-emerald-700'}>{f.id}</span>
+                      <span className="rounded-full border border-ink/20 px-1.5 py-px text-ink/60">{f.tag}</span>
                     </div>
-                    <p className="mt-1 text-[13px] leading-snug text-paper/90">{f.text}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-ink/90">{f.text}</p>
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
       </div>
 
       {/* 3 — summary */}
-      <div data-summary className="absolute inset-0 grid place-items-center px-[var(--gutter)]" aria-hidden>
+      <div data-summary className="absolute inset-0 grid place-items-center bg-ink/70 px-[var(--gutter)] backdrop-blur-sm" aria-hidden>
         <div
           data-summary-card
           className="w-full max-w-md rounded-2xl border border-paper/15 bg-ink-2/95 p-6 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur sm:p-8"
@@ -671,8 +496,9 @@ export default function QaLoader({ onDone }: { onDone: () => void }) {
       </div>
 
       <button
+        data-skip
         onClick={skip}
-        className="label absolute bottom-[var(--gutter)] right-[var(--gutter)] z-20 flex items-center gap-2 rounded-full border border-paper/20 px-4 py-2 text-paper/60 transition-colors duration-300 hover:border-paper/60 hover:text-paper"
+        className="label pointer-events-auto absolute bottom-[var(--gutter)] right-[var(--gutter)] z-40 flex items-center gap-2 rounded-full border border-paper/20 px-4 py-2 text-paper/60 transition-colors duration-300 hover:border-paper/60 hover:text-paper"
       >
         Skip intro <ArrowRight size={12} aria-hidden />
       </button>
