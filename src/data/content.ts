@@ -334,3 +334,73 @@ export const approach = [
     body: 'Lint, build and E2E stages run in CI against a pass-rate threshold. Below the bar nothing ships — and a broken main reverts itself.',
   },
 ];
+
+// Floating profile card (see ProfileCard.tsx). Everything shown on the card comes from here.
+export const profileCard = {
+  name: profile.name,
+  // TODO: add your photo — put the file in /public (e.g. /public/profile.webp) and set photo: '/profile.webp'.
+  // While empty, the card shows a "DP" monogram instead.
+  photo: '',
+  designation: 'Software QA Engineer',
+  // Bio (from the resume): first sentence on the front, achievements as highlights on the back.
+  intro:
+    'QA Automation Engineer proficient in Playwright (JavaScript, TypeScript, Python) and Flutter integration_test, with expertise in POM-based framework design, API validation and E2E regression automation across web and mobile.',
+  experienceSince: profile.careerStart, // years in QA are calculated from this date
+  projectCount: caseStudies.length + sideProjects.length, // projects listed on this site
+  automatedTests: '1200+', // optional: set to '' to hide this stat
+  skills: [
+    'Playwright',
+    'JavaScript',
+    'TypeScript',
+    'Python',
+    'POM',
+    'API Testing',
+    'E2E Regression',
+    'Flutter Testing',
+    'CI/CD',
+    'SQL',
+  ],
+  expertise: [
+    { group: 'Automation', items: ['Playwright', 'JavaScript', 'TypeScript', 'Python'] },
+    { group: 'Testing', items: ['API Validation', 'E2E Regression', 'Functional', 'Manual'] },
+    { group: 'Mobile', items: ['Flutter integration_test'] },
+    { group: 'CI/CD', items: ['GitHub Actions', 'Vercel', 'Git', 'Jira'] },
+    { group: 'Database', items: ['SQL', 'Data Validation'] },
+  ],
+  highlights: [
+    'Self-healing CI/CD pipeline with autonomous quality gates on GitHub Actions and Vercel',
+    'AI across the QA lifecycle: test generation, automation scaffolding and documentation',
+    'Custom Vite-based reporting platform replacing manual reporting workflows',
+  ],
+  github: profile.github,
+  linkedin: profile.linkedin,
+  email: profile.email,
+};
+
+// Opening "AI QA agent" run (see QaLoader.tsx). A scripted animation: nothing here calls a real AI service,
+// and the mock app, findings and numbers are illustrative.
+export const qaRun = {
+  domain: 'findbug.in',
+  prompt: 'Hi, https://findbug.in — test this software and give me bug findings and enhancements.',
+  agents: ['ChatGPT', 'Claude', 'Gemini', 'Copilot'] as const,
+  // One step per inspected element (data-qa in the mock app). locators / scenarios are added to the running totals.
+  steps: [
+    { status: 'Analyzing DOM structure…', target: 'app', locator: "page.locator('main')", dom: 24, locators: 0, scenarios: 0 },
+    { status: 'Identifying input fields…', target: 'signin', locator: "getByRole('textbox')", locators: 6, scenarios: 3 },
+    { status: 'Locating login button…', target: 'login', locator: "getByRole('button', { name: 'Sign in' })", locators: 6, scenarios: 4, click: true },
+    { status: 'Validating element visibility…', target: 'cards', locator: "getByTestId('summary-cards')", locators: 6, scenarios: 5 },
+  ],
+  // step = index of the step during which the finding surfaces. All findings count towards the totals;
+  // only those marked toast pop up as a notification.
+  findings: [
+    { id: 'BUG-002', kind: 'bug', tag: 'High', text: 'Invalid credentials validation missing.', step: 1, target: 'email', toast: true },
+    { id: 'BUG-003', kind: 'bug', tag: 'Medium', text: 'Password visibility toggle not working.', step: 1, target: 'eye' },
+    { id: 'ENH-003', kind: 'enh', tag: 'Forms', text: 'Improve form validation feedback.', step: 1 },
+    { id: 'BUG-001', kind: 'bug', tag: 'Critical', text: 'Login button not responding.', step: 2, target: 'login', toast: true },
+    { id: 'ENH-001', kind: 'enh', tag: 'UX', text: 'Improve login error messaging.', step: 2, toast: true },
+    { id: 'ENH-002', kind: 'enh', tag: 'UX', text: 'Add loading indicator during authentication.', step: 2 },
+    { id: 'BUG-004', kind: 'bug', tag: 'High', text: 'Dashboard data not loading.', step: 3, target: 'cards', toast: true },
+    { id: 'BUG-005', kind: 'bug', tag: 'Low', text: 'Dropdown alignment issue detected.', step: 3, target: 'range' },
+    { id: 'ENH-004', kind: 'enh', tag: 'Responsive', text: 'Optimize responsive layout.', step: 3 },
+  ] as { id: string; kind: 'bug' | 'enh'; tag: string; text: string; step: number; target?: string; toast?: boolean }[],
+};

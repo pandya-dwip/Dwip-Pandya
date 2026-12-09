@@ -166,6 +166,45 @@ html.dark [data-theme='light'] .theme-reset {
   mix-blend-mode: normal;
 }
 
+/* Opening AI QA run: faint test-grid backdrop and the prompt caret */
+.qa-grid {
+  background-image:
+    linear-gradient(rgb(var(--paper) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--paper) / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+}
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Profile card: both faces share one grid cell; the inner layer rotates in 3D */
+.card-flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.card-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.card-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* 1px off the parent plane: when tilted, Chrome otherwise hit-tests .card-flip instead of the face */
+  transform: translateZ(1px);
+}
+.card-face--back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
 /* Case-study pipeline diagram: stages tick through once the panel is live */
 .flow-dot,
 .flow-num,
