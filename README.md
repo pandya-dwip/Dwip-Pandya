@@ -1,6 +1,6 @@
-# Dwip Pandya — Software QA Engineer & SDET Portfolio
+# Dwip Pandya — Software QA Engineer Portfolio
 
-A modern, high-performance, dark-themed portfolio website for **Dwip Pandya** (Software QA Engineer & SDET). Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **GSAP**, and **Vite**. Hosted live at **[https://dwip.in](https://dwip.in)**.
+A modern, high-performance, dark-themed portfolio website for **Dwip Pandya** (Software QA Engineer). Built with **React 19**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **GSAP**, and **Vite**. Hosted live at **[https://dwip.in](https://dwip.in)**.
 
 ---
 

@@ -94,7 +94,7 @@ export default function Navbar() {
         >
           <span className="h-2 w-2 rounded-full bg-brand-primary animate-pulse" />
           DWIP PANDYA
-          <span className="text-xs font-mono font-normal opacity-50 px-1.5 py-0.5 rounded border border-brand-border bg-brand-surface/40 hidden sm:inline-block">SDET</span>
+          <span className="text-xs font-mono font-normal opacity-50 px-1.5 py-0.5 rounded border border-brand-border bg-brand-surface/40 hidden sm:inline-block">QA</span>
         </motion.a>
 
         {/* Desktop Navigation */}
@@ -239,7 +239,7 @@ export default function Navbar() {
                   </a>
                 </div>
                 <div className="text-[10px] font-mono text-brand-text-muted opacity-40 uppercase tracking-wider">
-                  Quality Engineering & SDET
+                  Quality Engineering & Automation
                 </div>
               </div>
             </motion.div>

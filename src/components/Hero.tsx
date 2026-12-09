@@ -4,7 +4,6 @@ import { CheckCircle2, Code, Cpu, ArrowRight } from 'lucide-react';
 
 const roles = [
   'Software QA Engineer',
-  'SDET',
   'Automation Engineer',
   'Playwright Specialist',
   'Flutter Test Automation Engineer',
@@ -272,7 +271,7 @@ export default function Hero() {
               </div>
               <div className="flex items-center gap-1.5 px-2 py-0.5 sm:py-1 rounded bg-brand-primary/10 text-brand-primary text-[10px] sm:text-xs font-mono font-bold">
                 <Cpu size={10} className="animate-spin-slow" />
-                <span>SDET INFRA</span>
+                <span>QA INFRA</span>
               </div>
             </div>
 

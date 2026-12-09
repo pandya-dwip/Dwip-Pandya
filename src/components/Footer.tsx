@@ -12,7 +12,7 @@ export default function Footer() {
         {/* Left Side: Copyright */}
         <div className="text-left text-xs sm:text-sm text-brand-text-muted">
           <p>© {new Date().getFullYear()} Dwip Pandya. All rights reserved.</p>
-          <p className="text-[11px] font-mono opacity-50 mt-1 uppercase tracking-wider">Quality Engineering & SDET</p>
+          <p className="text-[11px] font-mono opacity-50 mt-1 uppercase tracking-wider">Quality Engineering</p>
         </div>
 
         {/* Right Side: Social links */}
