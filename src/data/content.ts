@@ -25,7 +25,7 @@ export const nav = [
 ];
 
 export const stats = [
-  { value: 1200, suffix: '+', label: 'Automated tests', note: 'Written and maintained' },
+  { value: 2600, suffix: '+', label: 'Automated tests', note: 'Written and maintained' },
   { value: 35, suffix: 's', label: 'Regression run', note: 'Down from a 10-minute manual cycle' },
   { value: 4, suffix: '×', label: 'Faster suites', note: 'Through parallel execution' },
 ];
@@ -347,7 +347,7 @@ export const profileCard = {
     'QA Automation Engineer proficient in Playwright (JavaScript, TypeScript, Python) and Flutter integration_test, with expertise in POM-based framework design, API validation and E2E regression automation across web and mobile.',
   experienceSince: profile.careerStart, // years in QA are calculated from this date
   projectCount: caseStudies.length + sideProjects.length, // projects listed on this site
-  automatedTests: '1200+', // optional: set to '' to hide this stat
+  automatedTests: '2600+', // optional: set to '' to hide this stat
   skills: [
     'Playwright',
     'JavaScript',
