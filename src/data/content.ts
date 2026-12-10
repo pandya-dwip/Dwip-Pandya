@@ -77,6 +77,8 @@ export const experience: Role[] = [
       'Building mobile E2E automation suites with Flutter integration_test on Android and iOS.',
       'Configuring automated API test beds in Postman and mock validation pipelines.',
       'Developing custom test execution and reporting portals with Vite and ExcelJS to replace manual reporting.',
+      'Using AI across the QA lifecycle: test suites from SRS, locators and Page Objects from inspected HTML, plus defect reports, QA verification comments, release notes, sprint summaries and Minutes of Meeting.',
+      'Handling customer support queries, client and management meetings for requirements, and cross-team QA coordination across concurrent projects.',
     ],
     stack: ['Playwright · TS', 'Playwright · Python', 'GitHub Actions', 'Flutter', 'ExcelJS', 'Vite', 'JIRA', 'Bitbucket'],
   },
@@ -86,7 +88,7 @@ export const experience: Role[] = [
     period: 'Nov 2025 — Apr 2026',
     location: 'Ahmedabad',
     points: [
-      'Designed test plans for functional, edge-case and boundary regressions on cyber security panels.',
+      'Designed and executed test suites across 7 core modules, covering functional, edge-case, boundary and negative scenarios on cyber security panels.',
       'Owned the full defect lifecycle — logging, tracking and validating patches.',
       'Collaborated through GitLab pipelines, JIRA, ClickUp and Trello for agile team tracking.',
     ],
@@ -101,8 +103,11 @@ export const experience: Role[] = [
       'Engineered MVC RESTful APIs and backend routes in Laravel and PHP.',
       'Optimized MySQL schemas, indexes and queries, reducing query load times by ~30%.',
       'Developed multi-tenant backend architectures with detailed diagnostics and system logs.',
+      'Sanjivani HMS: a multi-tenant hospital management system where multiple hospitals and clinics run independently in one instance, with isolated data and customizable access.',
+      'Built its patient, appointment, billing, medical-record and user-role modules, streamlining end-to-end hospital operations.',
+      'Implemented secure authentication and RBAC for admins, doctors, receptionists and patients, with HIPAA-style privacy awareness.',
     ],
-    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Postman'],
+    stack: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'RBAC', 'Postman'],
   },
   {
     role: 'Laravel & PHP Developer Intern',
@@ -123,8 +128,10 @@ export const experience: Role[] = [
     points: [
       'Customized WordPress themes, templates and backend admin hooks.',
       'Wrote clean PHP templates, styles and custom widgets.',
+      'Sanjivani: a fast, scalable WordPress theme for doctors in core PHP and custom CSS, with Redux theme options, TGM Plugin Activation and one-click demo import.',
+      'Resolved critical Redux and TGMPA conflicts and tuned Elementor styling compatibility without disabling core features.',
     ],
-    stack: ['WordPress', 'PHP', 'Theme & Plugin Development'],
+    stack: ['WordPress', 'PHP', 'CSS3', 'Redux Framework', 'Elementor'],
   },
 ];
 
@@ -136,10 +143,11 @@ export const skills: SkillGroup[] = [
     group: 'Testing & Automation',
     skills: [
       { name: 'Playwright', notes: ['JavaScript, TypeScript & Python', 'Page Object Model', 'Framework design', 'Locator & wait strategies', 'E2E quality gates & HTML reports'] },
-      { name: 'Manual Testing', notes: ['Positive & negative functional testing', 'Smoke, sanity & regression', 'Exploratory testing', 'End-to-end flows'] },
-      { name: 'Flutter integration_test', notes: ['flutter_test & integration_test', 'Mobile application automation', 'Android & iOS E2E flows'] },
-      { name: 'API Testing · Postman', notes: ['Collections & scripts', 'REST API automation', 'Response & schema validation', 'Token-based auth testing'] },
+      { name: 'Manual Testing', notes: ['Positive & negative functional testing', 'Smoke, sanity & regression', 'Exploratory testing', 'Boundary, negative & security testing', 'Integration & end-to-end flows'] },
+      { name: 'Flutter integration_test', notes: ['flutter_test & integration_test', 'Mobile application automation', 'Android & iOS E2E flows', 'Dart'] },
+      { name: 'API Testing · Postman', notes: ['Collections & scripts', 'REST API automation', 'Request chaining', 'Response & schema validation', 'Token-based auth testing'] },
       { name: 'Test Reporting', notes: ['Custom reporting platform', 'Excel & Google Sheets reports', 'Module-wise analytics', 'Severity & priority dashboards'] },
+      { name: 'AI-Assisted QA', notes: ['Test case generation from SRS', 'Locator & Page Object scaffolding', 'Defect reports & QA documentation', 'Release notes & sprint summaries'] },
     ],
   },
   {
@@ -156,10 +164,10 @@ export const skills: SkillGroup[] = [
   {
     group: 'Delivery & Tooling',
     skills: [
-      { name: 'GitHub Actions · CI/CD', notes: ['Workflow automation', 'Quality gates & threshold evaluation', 'Self-healing rollbacks (git revert, gh CLI)', 'Deployment guards'] },
+      { name: 'GitHub Actions · CI/CD', notes: ['Workflow automation', 'Quality gates & threshold evaluation', 'Self-healing rollbacks (git revert, gh CLI)', 'Vercel deployment integration'] },
       { name: 'Git & GitHub', notes: ['Version control', 'Branching & merging workflows'] },
-      { name: 'GitLab · Bitbucket', notes: ['CI pipelines', 'Pull request reviews'] },
-      { name: 'JIRA · ClickUp · Trello', notes: ['Defect tracking', 'Agile sprint boards', 'QA timeline tracking'] },
+      { name: 'GitLab · Bitbucket', notes: ['GitLab CI pipelines', 'Pull request reviews'] },
+      { name: 'JIRA · ClickUp · Trello', notes: ['Defect tracking', 'Agile & Scrum sprint boards', 'QA timeline tracking'] },
       { name: 'Vite', notes: ['Fast tooling for internal QA apps'] },
     ],
   },
@@ -187,7 +195,8 @@ export const caseStudies: CaseStudy[] = [
     points: [
       'Quality gate runs ESLint static analysis, a Vite build and 53 Playwright E2E browser scenarios.',
       'An 80% pass-rate evaluator halts the pipeline and blocks deployment when compliance drops below the bar.',
-      'A rollback engine (GitHub Actions + gh CLI) reverts the broken commit on main and re-dispatches the pipeline — no human needed.',
+      'A rollback engine (GitHub Actions + gh CLI) reverts the broken commit on main and re-dispatches the pipeline, recovering in under 2 minutes with zero human intervention.',
+      'Full observability: HTML reports, failure screenshots, DOM snapshots and video recordings kept as CI artifacts.',
     ],
     flow: ['ESLint', 'Vite build', '53 E2E tests', '≥ 80% gate', 'Deploy / revert'],
     stack: ['GitHub Actions', 'Playwright', 'TypeScript', 'Node.js', 'Vite', 'Vercel'],
@@ -404,3 +413,43 @@ export const qaRun = {
     { id: 'ENH-004', kind: 'enh', tag: 'Responsive', text: 'Optimize responsive layout.', step: 3, toast: true },
   ] as { id: string; kind: 'bug' | 'enh'; tag: string; text: string; step: number; target?: string; toast?: boolean }[],
 };
+
+// Talks & workshops at Ahmedabad Institute of Technology (photos in /public/talks), newest first.
+const photos = (name: string, n: number) => Array.from({ length: n }, (_, i) => `/talks/${name}-${i + 1}.jpg`);
+export const talks = [
+  {
+    kind: 'Workshop',
+    date: 'Feb 2025',
+    title: 'Web Development + AI',
+    summary:
+      'Two hands-on sessions: building a landing page with ChatGPT, Gemini and Claude, then template and structure analysis, ending with an AI-assisted IT-company website challenge.',
+    highlight: '89.1% rated it 5★ · 100% would attend again',
+    photos: photos('webdev-ai-workshop', 3),
+  },
+  {
+    kind: 'Workshop',
+    date: 'Sep 2024',
+    title: 'AI & Prompt Engineering',
+    summary:
+      'LLMs, NLP and effective prompting, then practicals with ChatGPT, Gemini, Claude and Gamma: reports, image generation, a no-code website and a 10-slide deck.',
+    quote: 'I’ve attended all of sir’s seminars and workshops, and I always come away having learned something new.',
+    photos: photos('ai-workshop', 3),
+  },
+  {
+    kind: 'Session',
+    date: 'Sep 2024',
+    title: 'Doubt-clearing & LinkedIn',
+    summary:
+      'For first-years across all branches: GTU 100-point strategy, getting started with coding, technical and soft skills, and building a strong LinkedIn profile.',
+    photos: photos('doubt-session', 2),
+  },
+  {
+    kind: 'Seminar',
+    date: 'Aug 2024',
+    title: 'Career & Academic Guidance',
+    summary:
+      'An engineering roadmap for first-years: GATE and job preparation, resumes, soft skills, IT job roles and the skills service companies hire for.',
+    quote: 'The seminar was incredibly insightful! I now have a clear roadmap for my engineering journey and how to prepare for GATE.',
+    photos: photos('career-seminar', 3),
+  },
+];
