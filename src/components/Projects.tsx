@@ -70,16 +70,30 @@ function CasePanel({ p, i }: { p: CaseStudy; i: number }) {
             ))}
           </ul>
           {p.github ? (
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn border-paper/30 text-paper hover:text-ink"
-              data-cursor="Code"
-              aria-label={`${p.title} source on GitHub`}
-            >
-              <GitHubIcon size={16} /> Source
-            </a>
+            <div className="flex flex-wrap gap-2">
+              {p.npm && (
+                <a
+                  href={p.npm}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn border-paper/30 text-paper hover:text-ink"
+                  data-cursor="npm"
+                  aria-label={`${p.title} on npm`}
+                >
+                  npm <ArrowUpRight size={16} />
+                </a>
+              )}
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn border-paper/30 text-paper hover:text-ink"
+                data-cursor="Code"
+                aria-label={`${p.title} source on GitHub`}
+              >
+                <GitHubIcon size={16} /> Source
+              </a>
+            </div>
           ) : (
             <span className="label text-paper/40">Private · company work</span>
           )}

@@ -182,10 +182,27 @@ export type CaseStudy = {
   flow: string[];
   stack: string[];
   github?: string;
+  npm?: string;
 };
 
 // Engineering case studies, shown large.
 export const caseStudies: CaseStudy[] = [
+  {
+    title: 'ReportWright',
+    kind: 'Open-source npm package · v1.0.0',
+    color: '#FFE45E',
+    summary:
+      'My first published npm package: turns Playwright and pytest runs into an offline HTML report that also shows the tests that never ran.',
+    points: [
+      'Static discovery parses JS/TS and Python via AST without executing code, merged with results by SHA-256 test IDs.',
+      'Zero-framework dashboard over file:// with retries, flaky analysis, failure groups and a strict CSP.',
+      'Hardened and verified: XXE-safe XML reader, 40,000-testcase imports, Node 22/24/26 on Linux and Windows CI.',
+    ],
+    flow: ['Discover (AST)', 'Run / import', 'Merge by ID', 'Offline report'],
+    stack: ['TypeScript', 'Node.js', 'Playwright', 'pytest', 'Babel', 'Lezer', 'Vitest'],
+    github: 'https://github.com/pandya-dwip/reportwright',
+    npm: 'https://www.npmjs.com/package/reportwright',
+  },
   {
     title: 'Nuvora CI/CD',
     kind: 'Self-healing delivery pipeline',
@@ -213,7 +230,7 @@ export const caseStudies: CaseStudy[] = [
       'One-click, multi-sheet Excel and Google Sheets exports.',
       'Execution-log tracking for 80+ test cases, compared across test cycles.',
     ],
-    flow: ['Test runs', '80+ case logs', 'Trends & severity', 'Excel / Sheets'],
+    flow: ['Test runs', '2000+ case logs', 'Trends & severity', 'Excel / Sheets'],
     stack: ['React', 'Vite', 'ExcelJS', 'Chart.js', 'Google Sheets API'],
     github: 'https://github.com/pandya-dwip/qa-report-generator',
   },
